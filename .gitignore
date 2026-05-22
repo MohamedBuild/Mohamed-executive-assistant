@@ -12,5 +12,9 @@ __pycache__/
 .test.pdf
 live/invoices/
 live/quotes/
+live/proposals/
+live/comms/
+live/leads/
+live/social/
 live/crm.csv
 briefings/

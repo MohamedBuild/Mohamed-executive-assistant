@@ -11,6 +11,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -273,10 +274,12 @@ def generate_invoice(inv: dict, env: dict) -> Path:
         print("Template not found — running setup first...")
         setup_template()
 
-    invoice_number = inv.get("invoice_number", "UNKNOWN")
-    client_slug    = inv.get("client_slug", "client").replace(" ", "-").lower()
+    invoice_number = re.sub(r"[^a-zA-Z0-9_-]", "", inv.get("invoice_number", "UNKNOWN"))
+    client_slug    = re.sub(r"[^a-zA-Z0-9_-]", "", inv.get("client_slug", "client").replace(" ", "-").lower())
     pdf_name       = f"{invoice_number}_{client_slug}.pdf"
     pdf_path       = OUTPUT_DIR / pdf_name
+    if not pdf_path.resolve().is_relative_to(OUTPUT_DIR.resolve()):
+        raise ValueError(f"Path traversal detected in invoice data: {pdf_name}")
 
     doc = Document(TEMPLATE_PATH)
     replacements = build_replacements(inv, env)
