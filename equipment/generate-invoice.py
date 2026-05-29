@@ -17,12 +17,19 @@ from datetime import datetime
 from pathlib import Path
 
 from docx import Document
-from docx.shared import Cm
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, RGBColor
 from docx2pdf import convert
 from dotenv import load_dotenv
 from lxml import etree
 
 load_dotenv()
+
+# ── Brand colors ──────────────────────────────────────────────────────────────
+BRAND_GREEN = "1A3D25"
+BRAND_GOLD  = "B8960C"
+BRAND_WHITE = "FFFFFF"
 
 # ── PAID watermark (Word VML / header injection) ──────────────────────────────
 # Standard Word watermark: diagonal green "PAID" text rendered via VML TextPath.
@@ -37,7 +44,7 @@ _PAID_WATERMARK_XML = (
     'width:467.85pt;height:209.55pt;rotation:315;z-index:-251657216;'
     'mso-position-horizontal:center;mso-position-horizontal-relative:margin;'
     'mso-position-vertical:center;mso-position-vertical-relative:margin"'
-    ' fillcolor="#ededed" stroked="f">'
+    ' fillcolor="#B8960C" stroked="f">'
     '<v:fill on="t" focussize="0,0"/>'
     '<v:path textpathok="t"/>'
     '<v:textpath on="t" string="PAID"'
@@ -59,7 +66,8 @@ OUTPUT_DIR    = Path("live/invoices")
 def fmt_date(date_str: str) -> str:
     """Convert YYYY-MM-DD to '4 March 2026'."""
     try:
-        return datetime.strptime(date_str.strip(), "%Y-%m-%d").strftime("%-d %B %Y")
+        dt = datetime.strptime(date_str.strip(), "%Y-%m-%d")
+        return f"{dt.day} {dt.strftime('%B %Y')}"
     except Exception:
         return date_str or ""
 
@@ -220,6 +228,55 @@ def setup_template():
     print("Open it in Word to review placeholders, then run --batch-file to generate PDFs.")
 
 
+# ── Brand color helpers ───────────────────────────────────────────────────────
+
+def _rgb(hex6: str) -> RGBColor:
+    return RGBColor(int(hex6[0:2], 16), int(hex6[2:4], 16), int(hex6[4:6], 16))
+
+
+def set_cell_shading(cell, fill_hex: str):
+    tc = cell._tc
+    tcPr = tc.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), fill_hex)
+    tcPr.append(shd)
+
+
+def color_para(para, hex6: str):
+    rgb = _rgb(hex6)
+    for run in para.runs:
+        run.font.color.rgb = rgb
+
+
+def apply_brand_colors(doc: Document):
+    """Apply Forest Green + Gold brand palette to invoice tables."""
+    tables = doc.tables
+    if len(tables) < 5:
+        return
+
+    # Table 2 header row: Forest Green bg + white text
+    if tables[2].rows:
+        for cell in tables[2].rows[0].cells:
+            set_cell_shading(cell, BRAND_GREEN)
+            for para in cell.paragraphs:
+                color_para(para, BRAND_WHITE)
+
+    # Table 3 TOTAL DUE row (last): Forest Green bg + white text
+    if tables[3].rows:
+        for cell in tables[3].rows[-1].cells:
+            set_cell_shading(cell, BRAND_GREEN)
+            for para in cell.paragraphs:
+                color_para(para, BRAND_WHITE)
+
+    # Table 4 section titles ("PAYMENT INFORMATION", "NOTES & TERMS"): Gold text
+    if tables[4].rows:
+        for cell in tables[4].rows[0].cells:
+            if cell.paragraphs:
+                color_para(cell.paragraphs[0], BRAND_GOLD)
+
+
 # ── Invoice generation ────────────────────────────────────────────────────────
 
 def build_replacements(inv: dict, env: dict) -> dict:
@@ -284,6 +341,7 @@ def generate_invoice(inv: dict, env: dict) -> Path:
     doc = Document(TEMPLATE_PATH)
     replacements = build_replacements(inv, env)
     replace_tokens_in_doc(doc, replacements)
+    apply_brand_colors(doc)
 
     if str(inv.get("status", "")).lower() == "paid":
         add_paid_watermark(doc)

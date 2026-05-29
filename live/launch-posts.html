@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGENCINA — Launch Week</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:        #1A3D25;
+      --green-mid:    #1A5C35;
+      --green-pale:   #EAF0EC;
+      --gold:         #B8960C;
+      --gold-soft:    rgba(184,150,12,0.09);
+      --gold-border:  rgba(184,150,12,0.3);
+      --white:        #FFFFFF;
+      --cream:        #F9FAF8;
+      --text-dark:    #111714;
+      --text-mid:     #3A473D;
+      --text-muted:   #7A8A7F;
+      --text-light:   #F2F5F2;
+      --border:       rgba(26,61,37,0.09);
+      --shadow:       0 1px 4px rgba(26,61,37,0.06), 0 6px 24px rgba(26,61,37,0.07);
+      --shadow-hover: 0 8px 40px rgba(26,61,37,0.14), 0 2px 8px rgba(26,61,37,0.07);
+      --ig:           #E1306C;
+      --li:           #0A66C2;
+      --fb:           #1877F2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--green);
+      padding: 68px 48px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dot grid texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(184,150,12,0.13) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+
+    /* Gold rule bottom */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--gold-border);
+      background: rgba(184,150,12,0.07);
+      border-radius: 4px;
+      padding: 5px 14px 5px 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: blink 2.4s ease infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    .hero-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(56px, 7.5vw, 96px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      color: var(--text-light);
+    }
+
+    .hero-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      margin-top: 24px;
+      font-size: 15px;
+      color: rgba(242,245,242,0.5);
+      font-weight: 300;
+      max-width: 380px;
+    }
+
+    .hero-platforms {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 36px;
+    }
+
+    .hero-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 5px 15px;
+      font-size: 11.5px;
+      color: rgba(242,245,242,0.65);
+      letter-spacing: 0.01em;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 52px 48px 88px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    /* ── GRID ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 880px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: riseIn 0.55s ease both;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.12s; }
+    .card:nth-child(2) { animation-delay: 0.22s; }
+    .card:nth-child(3) { animation-delay: 0.32s; }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    /* Platform accent bar */
+    .card-strip {
+      height: 3px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .card-ig .card-strip { background: linear-gradient(90deg, #FCAF45, #E1306C 55%, #833AB4); }
+    .card-li .card-strip { background: var(--li); }
+    .card-fb .card-strip { background: var(--fb); }
+
+    /* ── Card head ── */
+    .card-head {
+      padding: 18px 22px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .platform-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .platform-icon {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-ig { background: linear-gradient(135deg, #FCAF45, #E1306C 52%, #833AB4); }
+    .icon-li { background: var(--li); }
+    .icon-fb { background: var(--fb); }
+
+    .platform-icon svg { width: 17px; height: 17px; fill: #fff; }
+
+    .p-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .p-handle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .p-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .badge-ig { color: #B72457; background: rgba(225,48,108,0.07); border: 1px solid rgba(225,48,108,0.18); }
+    .badge-li { color: #0A66C2; background: rgba(10,102,194,0.07); border: 1px solid rgba(10,102,194,0.18); }
+    .badge-fb { color: #1877F2; background: rgba(24,119,242,0.07); border: 1px solid rgba(24,119,242,0.18); }
+
+    /* ── Card body ── */
+    .card-body {
+      flex: 1;
+      padding: 22px 22px 18px;
+    }
+
+    .post-hook {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    .post-text {
+      font-size: 13.5px;
+      line-height: 1.82;
+      color: var(--text-mid);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-hashtags {
+      display: block;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Card foot ── */
+    .card-foot {
+      padding: 13px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cream);
+    }
+
+    .char-info {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .char-info strong { color: var(--text-dark); }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .copy-btn:hover   { background: var(--green-mid); transform: scale(1.03); }
+    .copy-btn.copied  { background: #2A7A4F; }
+
+    .copy-btn svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--green);
+      padding: 22px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      color: rgba(242,245,242,0.35);
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--green-pale); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--green); }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Launch Week — May 2026
+      </div>
+      <h1 class="hero-heading">AGENCINA<br><em>goes live.</em></h1>
+      <p class="hero-desc">3 posts · 3 platforms · Review before publishing</p>
+      <div class="hero-platforms">
+        <span class="hero-pill">Instagram</span>
+        <span class="hero-pill">LinkedIn</span>
+        <span class="hero-pill">Facebook</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+    <p class="section-label">Launch posts — ready to copy</p>
+
+    <div class="cards">
+
+      <!-- INSTAGRAM -->
+      <div class="card card-ig">
+        <div class="card-strip"></div>
+        <div class="card-head">
+          <div class="platform-info">
+            <div class="platform-icon icon-ig">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+            <div>
+              <div class="p-name">Instagram</div>
+              <div class="p-handle">@agencina</div>
+            </div>
+          </div>
+          <span class="p-badge badge-ig">Visual</span>
+        </div>
+        <div class="card-body">
+          <span class="post-hook">We're live.</span>
+          <div class="post-text" id="post-ig">AGENCINA is an agentic workflow agency for SMEs across MENA.
+
+We build AI systems that handle the operational work eating your day — scheduling, CRM, content, client onboarding — so you can put that time back into the work only you can do.
+
+Most small businesses run lean. That doesn't mean they should run slow.<span class="post-hashtags">#AGENCINA #AIWorkflows #MENA #SME #AgenticAI</span></div>
+        </div>
+        <div class="card-foot">
+          <span class="char-info"><strong id="count-ig">—</strong> chars</span>
+          <button class="copy-btn" onclick="copyPost('ig', this)">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- LINKEDIN -->
+      <div class="card card-li">
+        <div class="card-strip"></div>
+        <div class="card-head">
+          <div class="platform-info">
+            <div class="platform-icon icon-li">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="p-name">LinkedIn</div>
+              <div class="p-handle">Mohamed · AGENCINA</div>
+            </div>
+          </div>
+          <span class="p-badge badge-li">B2B</span>
+        </div>
+        <div class="card-body">
+          <span class="post-hook">Today, AGENCINA goes live.</span>
+          <div class="post-text" id="post-li">I built this because I kept seeing the same problem. Founders across MENA are sharp, ambitious, and completely buried in operational work. Scheduling. Follow-ups. CRM updates. Content. Reports. None of it is hard — but all of it takes time, and time is the one thing a growing business never has enough of.
+
+Agentic workflows change that equation.
+
+Not old-school automation. Not brittle rules that break every time something changes. AI systems that reason, adapt, and execute — the way a smart ops hire would.
+
+AGENCINA builds these for small and medium businesses. Custom-built, practically scoped, designed for how you actually work — not how a template assumes you do.
+
+If you run an SME and you're spending serious hours on tasks a well-built system could handle, I'd like to talk.
+
+Drop a comment or send a message. This is what we do.</div>
+        </div>
+        <div class="card-foot">
+          <span class="char-info"><strong id="count-li">—</strong> chars</span>
+          <button class="copy-btn" onclick="copyPost('li', this)">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- FACEBOOK -->
+      <div class="card card-fb">
+        <div class="card-strip"></div>
+        <div class="card-head">
+          <div class="platform-info">
+            <div class="platform-icon icon-fb">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </div>
+            <div>
+              <div class="p-name">Facebook</div>
+              <div class="p-handle">AGENCINA Page</div>
+            </div>
+          </div>
+          <span class="p-badge badge-fb">Community</span>
+        </div>
+        <div class="card-body">
+          <span class="post-hook">AGENCINA is officially open — and this one is for the founders.</span>
+          <div class="post-text" id="post-fb">We build AI workflow systems for small and medium businesses across MENA. The kind that handle your scheduling, client follow-ups, CRM, and content creation — so you stop running the machine and start driving it.
+
+Most SMEs can't justify a full ops team. We close that gap.
+
+One month working with us typically saves a founder 10+ hours a week. That time goes back into sales, strategy, or simply finishing the day at a reasonable hour.
+
+If you're a founder who knows your operations could be sharper — reach out or drop a comment below. Happy to walk you through what's possible.</div>
+        </div>
+        <div class="card-foot">
+          <span class="char-info"><strong id="count-fb">—</strong> chars</span>
+          <button class="copy-btn" onclick="copyPost('fb', this)">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span class="footer-brand">AGENCINA</span>
+    <span class="footer-note">Review before publishing · EA — May 2026</span>
+  </footer>
+
+  <script>
+    // Character counts on load
+    ['ig','li','fb'].forEach(id => {
+      const el = document.getElementById('post-' + id);
+      document.getElementById('count-' + id).textContent =
+        el.innerText.replace(/\s+/g,' ').trim().length;
+    });
+
+    // Copy post to clipboard
+    function copyPost(id, btn) {
+      const body  = document.getElementById('post-' + id).closest('.card-body');
+      const hook  = body.querySelector('.post-hook').innerText.trim();
+      const text  = document.getElementById('post-' + id).innerText.trim();
+      const full  = hook + '\n\n' + text;
+
+      navigator.clipboard.writeText(full).then(() => {
+        const orig = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg> Copied`;
+        setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 2200);
+      });
+    }
+  </script>
+
+</body>
+</html>

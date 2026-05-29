@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ invoice_number }} — AGENCINA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --green:      #1A3D25;
+    --green-deep: #122c1a;
+    --gold:       #B8960C;
+    --gold-light: #d4ad22;
+    --white:      #FFFFFF;
+    --off-white:  #F9F9F7;
+    --light-sage: #EEF3EF;
+    --border:     #D8E2D9;
+    --text:       #111111;
+    --muted:      #3D4A3F;
+  }
+
+  html, body {
+    width: 210mm;
+    min-height: 297mm;
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    position: relative;
+  }
+
+  /* ── PAID WATERMARK ─────────────────────────────────────── */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-45%, -50%) rotate(-30deg);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 160px;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(184, 150, 12, 0.07);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+  }
+
+  /* ── GREEN HEADER BAND ──────────────────────────────────── */
+  .header-band {
+    background: var(--green);
+    width: 100%;
+    padding: 36px 52px 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* decorative arc behind the header */
+  .header-band::before {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,150,12,0.2);
+  }
+
+  .header-band::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,150,12,0.12);
+  }
+
+  .brand-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .brand-tagline {
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.58);
+  }
+
+  .header-invoice-block {
+    text-align: right;
+  }
+
+  .header-invoice-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    font-style: italic;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+  }
+
+  .header-inv-number {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-top: 8px;
+  }
+
+  /* ── GOLD RULE UNDER HEADER ─────────────────────────────── */
+  .gold-rule {
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), rgba(184,150,12,0.2), transparent);
+  }
+
+  /* ── META ROW (dates + status) ──────────────────────────── */
+  .meta-row {
+    background: var(--light-sage);
+    padding: 14px 52px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meta-item {}
+
+  .meta-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .meta-value {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .pill-paid {
+    background: rgba(184,150,12,0.12);
+    color: #96790A;
+    border: 1px solid rgba(184,150,12,0.35);
+  }
+
+  .pill-outstanding {
+    background: rgba(26,61,37,0.08);
+    color: var(--green);
+    border: 1px solid rgba(26,61,37,0.25);
+  }
+
+  .pill-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+
+  .pill-paid .pill-dot     { background: var(--gold); }
+  .pill-outstanding .pill-dot { background: var(--green); }
+
+  /* ── BODY ───────────────────────────────────────────────── */
+  .body {
+    padding: 40px 52px 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── BILL TO ────────────────────────────────────────────── */
+  .bill-to-section {
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .client-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+
+  /* ── LINE ITEMS TABLE ───────────────────────────────────── */
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+  }
+
+  .items-table thead tr {
+    background: var(--green);
+  }
+
+  .items-table thead th {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.92);
+    padding: 13px 16px;
+    text-align: left;
+  }
+
+  .items-table thead th.right { text-align: right; }
+
+  .items-table tbody tr {
+    background: var(--off-white);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .items-table tbody tr:nth-child(even) {
+    background: var(--light-sage);
+  }
+
+  .items-table tbody td {
+    padding: 18px 16px;
+    font-size: 13.5px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  .items-table tbody td.desc { font-weight: 600; }
+  .items-table tbody td.qty  { text-align: center; color: var(--muted); font-weight: 500; }
+  .items-table tbody td.amt  { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ── TOTALS ─────────────────────────────────────────────── */
+  .totals-outer {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 36px;
+  }
+
+  .totals-box {
+    width: 280px;
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+
+  .t-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    background: var(--off-white);
+  }
+
+  .t-row .t-label { color: var(--muted); font-weight: 500; }
+  .t-row .t-val   { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .t-row.grand {
+    background: var(--green);
+    border-top: 3px solid var(--gold);
+    padding: 13px 16px;
+  }
+
+  .t-row.grand .t-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.88);
+  }
+
+  .t-row.grand .t-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PAYMENT + NOTES ────────────────────────────────────── */
+  .bottom-grid {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .bottom-block { flex: 1; }
+
+  .bottom-block h4 {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bottom-block p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 2.1;
+  }
+
+  .bottom-block p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── GREEN FOOTER BAND ──────────────────────────────────── */
+  .footer-band {
+    background: var(--green-deep);
+    padding: 18px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  .footer-band span {
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-band .footer-gold {
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    font-size: 11px;
+  }
+
+  .pip {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(184,150,12,0.5);
+    margin: 0 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+{% if is_paid %}<div class="watermark">paid</div>{% endif %}
+
+<!-- ── GREEN HEADER ──────────────────────────────────────── -->
+<div class="header-band">
+  <div class="brand-block">
+    <div class="brand-wordmark">Agencina</div>
+    <div class="brand-tagline">Agentic Workflow Agency</div>
+  </div>
+  <div class="header-invoice-block">
+    <div class="header-invoice-label">Invoice</div>
+    <div class="header-inv-number">{{ invoice_number }}</div>
+  </div>
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- ── META ROW ──────────────────────────────────────────── -->
+<div class="meta-row">
+  <div class="meta-item">
+    <div class="meta-label">Issued</div>
+    <div class="meta-value">{{ issue_date }}</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-label">Due Date</div>
+    <div class="meta-value">{{ due_date }}</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-label">Status</div>
+    <div class="meta-value">
+      <span class="status-pill {% if is_paid %}pill-paid{% else %}pill-outstanding{% endif %}">
+        <span class="pill-dot"></span>{{ status }}
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ── BODY ───────────────────────────────────────────────── -->
+<div class="body">
+
+  <!-- Bill To -->
+  <div class="bill-to-section">
+    <div>
+      <div class="section-label">Bill To</div>
+      <div class="client-name">{{ client_company }}</div>
+    </div>
+    {% if business_address or business_email %}
+    <div style="text-align:right">
+      <div class="section-label">From</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.9">
+        {% if business_name %}<strong style="color:var(--text);font-weight:500">{{ business_name }}</strong><br>{% endif %}
+        {% if business_address %}{{ business_address }}<br>{% endif %}
+        {% if business_email %}{{ business_email }}{% endif %}
+        {% if business_phone %}<br>{{ business_phone }}{% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Line Items -->
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th style="width:58%">Description</th>
+        <th class="right" style="width:14%;text-align:center">Qty</th>
+        <th class="right" style="width:28%">Amount ({{ currency }})</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="desc">{{ description }}</td>
+        <td class="qty">1</td>
+        <td class="amt">{{ subtotal }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Totals -->
+  <div class="totals-outer">
+    <div class="totals-box">
+      <div class="t-row">
+        <span class="t-label">Subtotal</span>
+        <span class="t-val">{{ subtotal }} {{ currency }}</span>
+      </div>
+      {% if vat_pct != '0' %}
+      <div class="t-row">
+        <span class="t-label">VAT ({{ vat_pct }}%)</span>
+        <span class="t-val">{{ vat_amount }} {{ currency }}</span>
+      </div>
+      {% endif %}
+      <div class="t-row grand">
+        <span class="t-label">Total Due</span>
+        <span class="t-val">{{ total }} {{ currency }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment + Notes -->
+  <div class="bottom-grid">
+    <div class="bottom-block">
+      <h4>Payment Details</h4>
+      <p>
+        {% if bank_name %}Bank &nbsp;<strong>{{ bank_name }}</strong><br>{% endif %}
+        {% if bank_account %}Account &nbsp;<strong>{{ bank_account }}</strong><br>{% endif %}
+        {% if bank_iban %}IBAN &nbsp;<strong>{{ bank_iban }}</strong><br>{% endif %}
+        {% if bank_swift %}SWIFT &nbsp;<strong>{{ bank_swift }}</strong>{% endif %}
+      </p>
+    </div>
+    <div class="bottom-block">
+      <h4>Notes &amp; Terms</h4>
+      <p>
+        Thank you for your business.<br>
+        Payment is due within 30 days of invoice date.<br>
+        Please reference <strong>{{ invoice_number }}</strong> with your payment.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── GREEN FOOTER ───────────────────────────────────────── -->
+<div class="footer-band">
+  <span class="footer-gold">{{ business_name }}</span>
+  <span>{{ business_email }}<span class="pip"></span>Agentic Workflow Agency</span>
+</div>
+
+</body>
+</html>
