@@ -15,6 +15,10 @@
 - Fill in remaining .env fields: BUSINESS_ADDRESS, BUSINESS_PHONE, bank details
 - **OVERDUE** Website / landing page — deadline was 2026-05-15
 
+### Blocked Orders
+- **ORD-2026-006 Cairo Halal Logistics** — Build (70% complete) — needs unblocking
+- **ORD-2026-003 Kontrast Studio** — Build (65% complete) — needs unblocking
+
 ## Current Priorities
 1. Finding clients
 2. Website / landing page — overdue, needs immediate action
