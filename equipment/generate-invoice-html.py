@@ -20,9 +20,9 @@ from jinja2 import Environment, FileSystemLoader
 
 load_dotenv()
 
-TEMPLATE_DIR  = Path("templates/invoice_html")
+TEMPLATE_DIR  = Path("templates/invoice_html").resolve()
 TEMPLATE_FILE = "invoice_template.html"
-OUTPUT_DIR    = Path("live/invoices")
+OUTPUT_DIR    = Path("live/invoices").resolve()
 
 
 def fmt_date(date_str: str) -> str:
@@ -91,7 +91,7 @@ def generate_invoice(inv: dict, env: dict) -> Path:
     if not pdf_path.resolve().is_relative_to(OUTPUT_DIR.resolve()):
         raise ValueError(f"Path traversal detected: {pdf_name}")
 
-    jinja_env = Environment(loader=FileSystemLoader(str(TEMPLATE_DIR)))
+    jinja_env = Environment(loader=FileSystemLoader(str(TEMPLATE_DIR)), autoescape=True)
     template  = jinja_env.get_template(TEMPLATE_FILE)
     context   = build_context(inv, env)
     html      = template.render(**context)
@@ -105,20 +105,21 @@ def generate_invoice(inv: dict, env: dict) -> Path:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page    = browser.new_page()
-        page.goto(tmp_path.as_uri())
-        page.wait_for_timeout(2000)
-        page.pdf(
-            path=str(pdf_path),
-            format="A4",
-            print_background=True,
-            margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
-        )
-        browser.close()
-
-    tmp_path.unlink(missing_ok=True)
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page    = browser.new_page()
+            page.goto(tmp_path.as_uri())
+            page.wait_for_timeout(2000)
+            page.pdf(
+                path=str(pdf_path),
+                format="A4",
+                print_background=True,
+                margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
+            )
+            browser.close()
+    finally:
+        tmp_path.unlink(missing_ok=True)
     return pdf_path
 
 
