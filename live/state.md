@@ -7,6 +7,11 @@
 - **Summary:** Built social content PDF generator. New equipment: `equipment/generate-social-pdf.py` (reads `live/social/.tmp-social-data.json`, generates branded 3-page PDF per platform: LinkedIn, Instagram, Facebook). Bilingual EN + AR with proper Arabic reshaping via arabic-reshaper + python-bidi. Output to `live/social/` (gitignored). Dependencies added: `arabic-reshaper`, `python-bidi`. Generated first PDF: `live/social/social-posts-20260521.pdf` — thought leadership post on automation gap in MENA SMEs.
 
 ## Open Tasks
+
+### Blocked Orders
+- **ORD-2026-006 Cairo Halal Logistics** — Build (70% complete) — needs unblocking
+- **ORD-2026-003 Kontrast Studio** — Build (65% complete) — needs unblocking
+
 - Define quarterly goals in detail (intel/wins.md is seeded — refine together)
 - Complete HR Consultant Automation project
 - **REVIEW & SEND** Foster & Marsh Legal follow-up — Gmail draft ready (ID: r-560701422834561800), go to Gmail Drafts
