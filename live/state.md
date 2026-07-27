@@ -11,6 +11,7 @@
 ### Blocked Orders
 - **ORD-2026-006 Cairo Halal Logistics** — Build (70% complete) — needs unblocking
 - **ORD-2026-003 Kontrast Studio** — Build (65% complete) — needs unblocking
+<!-- last synced: 2026-07-27 -->
 
 - Define quarterly goals in detail (intel/wins.md is seeded — refine together)
 - Complete HR Consultant Automation project
